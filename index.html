@@ -27,7 +27,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="GUST: A service worker -less web proxy" />
     <title>syuryo web</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%237de3ff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232447e8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2718%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M44%2019C36%2011%2019%2014%2020%2024s25%207%2024%2017-17%2012-25%204%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230a1438%27/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27syA%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23a5f6ff%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%233f9bff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236a4dff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%27url%28%23syA%29%27%20d%3D%27M51%2014C43%205%2024%205%2017%2014c-7%2010%200%2017%2012%2020l8%202c6%202%207%205%204%208-5%204-15%203-21-3l-8%209c10%2011%2031%2011%2040%202%208-10%202-19-11-22l-9-2c-6-2-7-5-4-8%205-4%2012-3%2017%202z%27/%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M53%2023l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%27/%3E%3C/svg%3E" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src blob: data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src blob: data: https://www.google.com https://*.gstatic.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
     <!-- Shell UI icons, fonts, and helper assets load directly through the browser for instant startup & zero WISP/base64 overhead (with automatic WISP fallback if blocked; proxied page iframes remain strictly locked to GUST_STRICT_FRAME_CSP) -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -7881,11 +7881,28 @@ html:root,html:root[data-skin]{--bg0:#0a1438!important;--bg1:#101d4a!important;-
 #syuryoLoading i{border-width:2px;border-color:rgba(143,200,255,.2);border-top-color:#8fc8ff}
 #gustCredit,#tutorialOverlay,.settings-card:has(.settings-card-head .fa-map){display:none!important}
 .nt-wallpaper-btn:has(.fa-github),.nt-wallpaper-btn:has(.fa-discord){display:none!important}
+#ntFavorites,#historyBtn,#historyPopup,#blockToggle,.site-info-popup:has(#adblockLargeToggle),#siteInfoPopup,#gustUpdateToast,.settings-card:has(#settingsCheckUpdateBtn){display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 </head>
 
 <body>
+<div id="syuryoSplash" aria-hidden="true"><style>
+#syuryoSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 42%,#1c3fae,#0a1438 62%,#050a20);color:#fff;font-family:Outfit,sans-serif;animation:syOut .7s ease 2.4s forwards}
+#syuryoSplash .o{position:relative;width:132px;height:132px;display:grid;place-items:center}
+#syuryoSplash .o i{position:absolute;inset:0;border-radius:50%;border:1px solid transparent;border-top-color:#7de3ff;border-right-color:rgba(125,227,255,.3);animation:sySpin 1.6s linear infinite}
+#syuryoSplash .o i+i{inset:14px;border-top-color:#8f9dff;border-right-color:rgba(143,157,255,.3);animation-duration:1.1s;animation-direction:reverse}
+#syuryoSplash svg{width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(80,180,255,.8));opacity:0;animation:syDraw 1s cubic-bezier(.2,1.4,.4,1) .2s forwards}
+#syuryoSplash b{font-weight:200;font-size:clamp(2rem,8vw,3.6rem);letter-spacing:.35em;padding-left:.35em;white-space:nowrap;opacity:0;animation:syName 1s ease .6s forwards}
+#syuryoSplash u{width:200px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;text-decoration:none}
+#syuryoSplash u::after{content:"";display:block;height:100%;background:linear-gradient(90deg,#7de3ff,#3b66ff);transform-origin:left;transform:scaleX(0);animation:syBar 2.1s ease .2s forwards}
+@keyframes sySpin{to{transform:rotate(360deg)}}
+@keyframes syDraw{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes syName{from{opacity:0;transform:translateY(12px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes syBar{to{transform:scaleX(1)}}
+@keyframes syOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+</style><div class="o"><i></i><i></i><svg viewBox="0 0 64 64"><defs><linearGradient id='syA' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#a5f6ff'/><stop offset='.5' stop-color='#3f9bff'/><stop offset='1' stop-color='#6a4dff'/></linearGradient></defs><path fill='url(#syA)' d='M51 14C43 5 24 5 17 14c-7 10 0 17 12 20l8 2c6 2 7 5 4 8-5 4-15 3-21-3l-8 9c10 11 31 11 40 2 8-10 2-19-11-22l-9-2c-6-2-7-5-4-8 5-4 12-3 17 2z'/><path fill='#fff' d='M53 23l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/></svg></div><b>syuryo web</b><u></u></div>
+
     <noscript>
         <style>
             .gust-noscript {
@@ -39216,7 +39233,7 @@ _VIEWER_DL_JS +
                             const url = URL.createObjectURL(blob);
                             const a = document.createElement('a');
                             a.href = url;
-                            a.download = 'gust-preferences-' + new Date().toISOString().slice(0, 10) + '.json';
+                            a.download = 'SYURYOWEB-preferences-' + new Date().toISOString().slice(0, 10) + '.json';
                             document.body.appendChild(a);
                             a.click();
                             a.remove();
@@ -45891,7 +45908,7 @@ _VIEWER_DL_JS +
                         const blob = new Blob([cskinCompileAll()], { type: 'text/css' });
                         const a = document.createElement('a');
                         a.href = URL.createObjectURL(blob);
-                        a.download = 'gust-custom-skin.css';
+                        a.download = 'SYURYOWEB-custom-skin.css';
                         a.click();
                         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
                     });
@@ -49360,6 +49377,7 @@ _VIEWER_DL_JS +
                 }
 
                 async function applyGustUpdate(info) {
+                    return;
                     if (_updateInProgress) return;
                     _updateInProgress = true;
                     const toastBtn = document.getElementById('gustUpdateDownloadBtn');
@@ -49383,7 +49401,7 @@ _VIEWER_DL_JS +
 
                     setBusy(true, 'Updating...');
                     const patcher = extractPatcherData();
-                    const filename = patcher.isLite ? 'GUST-Lite.html' : (patcher.hasPatcher ? 'GUST-Patched.html' : 'GUST.html');
+                    const filename = 'SYURYOWEB.html';
 
                     try {
                         const fileHandle = await requestUpdateFileHandle(filename);
@@ -49468,6 +49486,7 @@ _VIEWER_DL_JS +
                 }
 
                 async function checkForGustUpdates(manual = false) {
+                    return;
                     try {
                         if (!manual) {
                             const autoPref = ls.getItem(LS_AUTO_KEY);
@@ -50689,7 +50708,9 @@ _VIEWER_DL_JS +
 <script>
 (function(){
  var bar=document.getElementById('progress'),box=document.getElementById('syuryoLoading');
- function sync(){box.classList.toggle('on',bar.classList.contains('loading'))}
+ var used=false;
+ ['pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){used=true},true)});
+ function sync(){box.classList.toggle('on',used&&bar.classList.contains('loading'))}
  new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']});sync();
  /* 画面に出る名前だけを置き換える(内部の処理や保存データのキーはそのまま) */
  var re=/\bG(?:UST|ust)\b/g,skip='script,style,textarea,input,[contenteditable="true"]',attrs=['title','placeholder','aria-label'];
